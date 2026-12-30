@@ -7,7 +7,7 @@
 # https://github.com/<owner>/<repo>/releases/latest/download/<file> always
 # resolve to the newest published release, so they stay stable across versions.
 #
-# Usage: drop jyotishsarathi.dmg / jyotishsarathi.msi / jyotishsarathi.exe into
+# Usage: drop jyotishsarathi.dmg / jyotishsarathi.exe into
 # latest/macos / latest/windows, bump VERSION, commit, then `npm run release`.
 #
 set -euo pipefail
@@ -20,7 +20,6 @@ TAG="v${VERSION}"
 
 ASSETS=(
   latest/macos/jyotishsarathi.dmg
-  latest/windows/jyotishsarathi.msi
   latest/windows/jyotishsarathi.exe
 )
 
@@ -40,7 +39,7 @@ echo "==> Publishing ${TAG}"
 
 gh release create "${TAG}" "${ASSETS[@]}" \
   --title "${TAG}" \
-  --notes "Jyotish Sarathi ${VERSION} (macOS arm64 dmg, Windows x86_64 msi/exe)" \
+  --notes "Jyotish Sarathi ${VERSION} (macOS universal dmg, Windows x86_64 exe)" \
   --latest
 
 echo "==> Done:"
